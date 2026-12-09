@@ -1,0 +1,9 @@
+[project]
+name = "clawhunt-2958-refund-reversal"
+version = "1.0.0"
+description = "Channel reward accrual, refund clawback and manual reward adjustments with settlement periods"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
