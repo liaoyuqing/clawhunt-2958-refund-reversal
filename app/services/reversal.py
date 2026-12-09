@@ -242,7 +242,7 @@ def _emit_adjustment(
         site_id=reward.site_id,
         payee_id=reward.payee_id,
         amount_fen=-int(applied_fen),
-        reason_code=ReasonCode.TIMES_REVERSAL,
+        reason_code=ReasonCode.REFUND_CLAWBACK,
         reason_text=(
             "refund clawback: refund %s fen on payment %s, day %s of the %s-day window"
             % (

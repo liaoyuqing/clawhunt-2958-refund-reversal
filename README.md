@@ -88,7 +88,7 @@ python -m alembic upgrade head
 - 奖励**尚未进入结算单**：直接调减 `ref_rewards.reversed_fen`（`ref_reversals.kind=DIRECT`）。
 - 奖励**已进入结算单**（`settlement_id` 非空，含已付款）：不改原奖励行，生成 `ref_reward_adjustments` 一行：
   - `amount_fen = -reverse_fen`（负数）
-  - `reason_code = TIMES_REVERSAL`（需求原文写作 `REFUND_CLAWBACK`，实现把两者归一为 `TIMES_REVERSAL`，输入侧两种写法都接受，见 `app/enums.py`）
+  - `reason_code = REFUND_CLAWBACK`（规范值；`TIMES_REVERSAL` 仅作为兼容入参别名，输入时归一为 `REFUND_CLAWBACK`，见 `app/enums.py`）
   - `status = APPROVED`、`kind = AUTO_CLAWBACK`、`approved_by = system:refund_clawback`（系统冲回是对既成退款的复述，自动通过；人工调整仍走审批）
   - `source_reward_id` / `source_refund_id` / `calc_trace` 全量留痕
 - 该调整单在**下一期**结算单生成时被抵扣（`ref_reward_adjustments.settlement_id` 回填为该期）。
@@ -214,7 +214,7 @@ app/
   services/       accrual（计提）、reversal（冲回）、adjustments（调整单审批）、settlements（结算）
   models.py       8 张业务表 + 审计列
   db.py           GUID / JSONB-兼容 JSON / UTC 时间 / 引擎与会话
-  enums.py        状态与原因码（REFUND_CLAWBACK -> TIMES_REVERSAL 归一）
+  enums.py        状态与原因码（TIMES_REVERSAL -> REFUND_CLAWBACK 归一，规范值为 REFUND_CLAWBACK）
   schemas.py      pydantic v2 请求响应模型
 alembic/          迁移环境与版本（0001 初始 schema）
 scripts/          run_evidence.py（AC 证据生成）

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T12:56:24",
+  "generated_at": "2026-12-09T13:14:24",
   "database": "sqlite in-memory (the same code runs on PostgreSQL 16)",
   "python": "3.11.9",
   "cases": [
@@ -19,7 +19,7 @@
       },
       "pass": true,
       "detail": {
-        "reward_id": "956c9c98-29b7-4837-a5ee-05911cbef046"
+        "reward_id": "c498b29b-2e72-4b4e-866e-dce82f813008"
       }
     },
     {
@@ -42,10 +42,10 @@
       },
       "pass": true,
       "detail": {
-        "refund_id": "e5c88f60-34ec-4367-9bf7-7ff31162d499",
+        "refund_id": "9ca53414-5dfb-42a6-a813-50b160be85fd",
         "calc_trace": {
           "stage": "refund_clawback_decision",
-          "payment_id": "08a0e5cf-bb00-4a84-a157-7096dc532069",
+          "payment_id": "227d1082-3953-4979-b655-bf3d4e422117",
           "paid_fen": 1000,
           "paid_at": "2026-01-10T09:00:00",
           "refund_fen": 500,
@@ -101,7 +101,7 @@
       },
       "pass": true,
       "detail": {
-        "refund_id": "6f9669af-b5ec-441f-92f1-080ea4f6ba94"
+        "refund_id": "7861ac75-301d-4105-a178-509fa38cb55d"
       }
     },
     {
@@ -134,39 +134,39 @@
       },
       "pass": true,
       "detail": {
-        "settlement_id": "685b52db-a4e2-4adf-8247-b18829c5e3e8"
+        "settlement_id": "968468e6-1c88-40b4-80ae-77f3a0885f29"
       }
     },
     {
       "case": "ac2.2.negative_adjustment",
       "ac": "AC2",
-      "title": "reversing a PAID reward emits adjustment amount_fen=-500, TIMES_REVERSAL, APPROVED",
+      "title": "reversing a PAID reward emits adjustment amount_fen=-500, REFUND_CLAWBACK, APPROVED",
       "expected": {
         "amount_fen": -500,
-        "reason_code": "TIMES_REVERSAL",
+        "reason_code": "REFUND_CLAWBACK",
         "status": "APPROVED",
         "settlement_id": null
       },
       "actual": {
         "amount_fen": -500,
-        "reason_code": "TIMES_REVERSAL",
+        "reason_code": "REFUND_CLAWBACK",
         "status": "APPROVED",
         "settlement_id": null
       },
       "pass": true,
       "detail": {
-        "adjustment_id": "52372ff5-43c6-4e10-b2f7-6511eb69f242",
-        "source_reward_id": "c90141f9-6417-430a-a521-77ea4fa30baf",
+        "adjustment_id": "3fb0ce86-a844-42ae-bd68-7e7a01f53cd0",
+        "source_reward_id": "a1489df5-61cb-4f25-ba8d-6519c9e1b531",
         "calc_trace": {
           "stage": "auto_clawback_adjustment",
           "source": "refund",
-          "refund_id": "70fb1cb6-55b5-4c4b-aade-394951b16a09",
-          "reward_id": "c90141f9-6417-430a-a521-77ea4fa30baf",
+          "refund_id": "bd7645cb-eabf-4ad0-9636-c1d989eabe29",
+          "reward_id": "a1489df5-61cb-4f25-ba8d-6519c9e1b531",
           "amount_fen": -500,
           "auto_approved": true,
           "inherits": {
             "stage": "refund_clawback_decision",
-            "payment_id": "f7f32e34-1179-4b55-b5ac-cc3741997729",
+            "payment_id": "47a897bb-ac56-48a9-a105-eeed8d1fef56",
             "paid_fen": 1000,
             "paid_at": "2026-01-10T09:00:00",
             "refund_fen": 500,
@@ -219,23 +219,23 @@
       },
       "pass": true,
       "detail": {
-        "settlement_id": "655d01c2-8313-4a8e-b53e-63c531e8c247",
+        "settlement_id": "74e7bd1d-71b3-4a2f-96c4-09f76e338cae",
         "lines": [
           {
-            "id": "050d02b6-29ca-43ca-90a0-e1c8660b3bc3",
+            "id": "b80e9224-8ee0-460d-b604-657aa539eaef",
             "kind": "ACCRUAL",
-            "ref_id": "05c3dcda-eeff-4446-8206-d29785dda251",
+            "ref_id": "7c59a683-c343-4157-b73b-db3f3f93413a",
             "payee_id": "CH-MEMBER-0002",
             "amount_fen": 800,
             "note": "reward accrual net of 0 fen reversed"
           },
           {
-            "id": "478dcf17-1553-450c-8767-0be050ed3590",
+            "id": "7a3e93cf-c74d-4c77-bd3d-47a3bc5c3124",
             "kind": "ADJUSTMENT",
-            "ref_id": "52372ff5-43c6-4e10-b2f7-6511eb69f242",
+            "ref_id": "3fb0ce86-a844-42ae-bd68-7e7a01f53cd0",
             "payee_id": "CH-MEMBER-0001",
             "amount_fen": -500,
-            "note": "AUTO_CLAWBACK TIMES_REVERSAL"
+            "note": "AUTO_CLAWBACK REFUND_CLAWBACK"
           }
         ]
       }
@@ -260,12 +260,12 @@
       },
       "pass": true,
       "detail": {
-        "settlement_id": "666f5647-4ff3-4018-8340-d88bd27f8ae3",
+        "settlement_id": "45e411b2-080d-4205-888e-846b12e0140e",
         "lines": [
           {
-            "id": "83d90ef0-d2f9-433d-9832-d796f30005fd",
+            "id": "67797551-3970-4c43-90a5-30e1c5ef7a3e",
             "kind": "ACCRUAL",
-            "ref_id": "460d89f4-8606-4d07-b5c9-49250d3e7ec5",
+            "ref_id": "8c9280df-1ab5-468b-8c52-71b45f220891",
             "payee_id": "CH-MEMBER-0001",
             "amount_fen": 1200,
             "note": "reward accrual net of 0 fen reversed"
@@ -293,13 +293,13 @@
       },
       "pass": true,
       "detail": {
-        "settlement_id": "ee9523ec-bd32-4b42-8a36-655f7fd102d6",
-        "adjustment_id": "897f9f45-fd82-4abc-b9ec-28b26a4e7b21",
+        "settlement_id": "ddb45dc1-5b3a-4dc5-9dac-f2d6aa5c10ff",
+        "adjustment_id": "e3b3eb7a-04ac-4aee-9eb0-5ce067e8f7fe",
         "lines": [
           {
-            "id": "50c0a755-ebbb-400a-b713-e7d14451aaa1",
+            "id": "8f2c0d53-2754-4a26-b244-5404493859bd",
             "kind": "ADJUSTMENT",
-            "ref_id": "897f9f45-fd82-4abc-b9ec-28b26a4e7b21",
+            "ref_id": "e3b3eb7a-04ac-4aee-9eb0-5ce067e8f7fe",
             "payee_id": "CH-MEMBER-0001",
             "amount_fen": -200,
             "note": "MANUAL MANUAL_CORRECTION"
@@ -420,10 +420,10 @@
     "command": "python -m pytest -q --tb=short",
     "returncode": 0,
     "passed": true,
-    "summary_line": "20 passed in 1.52s",
+    "summary_line": "20 passed in 2.15s",
     "tail": [
       "....................                                                     [100%]",
-      "20 passed in 1.52s"
+      "20 passed in 2.15s"
     ]
   }
 }

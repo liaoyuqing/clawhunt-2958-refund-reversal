@@ -3,7 +3,7 @@
 Sequence:
   1. payment 1000 fen (2026-01-10) -> reward 1000 fen
   2. settlement 2026-01 -> 1000 fen, marked PAID (reward status PAID)
-  3. refund 500 fen at day 89 -> adjustment -500 fen, reason TIMES_REVERSAL
+  3. refund 500 fen at day 89 -> adjustment -500 fen, reason REFUND_CLAWBACK
   4. a new payment 800 fen in 2026-05 -> next settlement = 800 - 500 = 300 fen
 """
 
@@ -66,7 +66,7 @@ def test_paid_reward_reversal_becomes_next_period_adjustment(session):
     adjustment = refund.adjustment
     assert adjustment is not None
     assert adjustment.amount_fen == -500
-    assert adjustment.reason_code == ReasonCode.TIMES_REVERSAL
+    assert adjustment.reason_code == ReasonCode.REFUND_CLAWBACK
     assert adjustment.status == AdjustmentStatus.APPROVED
     assert adjustment.settlement_id is None
     assert adjustment.source_reward_id == reward.id

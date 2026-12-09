@@ -37,19 +37,20 @@ class AdjustmentStatus:
 class ReasonCode:
     """Reason codes for reward adjustments (amount_fen is signed)."""
 
-    TIMES_REVERSAL = "TIMES_REVERSAL"
+    # Canonical code for an automatic clawback caused by a refund (the order
+    # text spells it REFUND_CLAWBACK). TIMES_REVERSAL is kept as an accepted
+    # input alias only, so stored rows and evidence always read REFUND_CLAWBACK.
     REFUND_CLAWBACK = "REFUND_CLAWBACK"
+    TIMES_REVERSAL = "TIMES_REVERSAL"
     MANUAL_CORRECTION = "MANUAL_CORRECTION"
     GOODWILL = "GOODWILL"
     OTHER = "OTHER"
 
-    ALL = (TIMES_REVERSAL, REFUND_CLAWBACK, MANUAL_CORRECTION, GOODWILL, OTHER)
+    ALL = (REFUND_CLAWBACK, TIMES_REVERSAL, MANUAL_CORRECTION, GOODWILL, OTHER)
 
-    # The upstream order text names the refund-clawback reason REFUND_CLAWBACK,
-    # while the acceptance evidence uses TIMES_REVERSAL. Both spellings are
-    # accepted on input and normalised to TIMES_REVERSAL so that a single
-    # stored code can be filtered either way.
-    ALIASES = {REFUND_CLAWBACK: TIMES_REVERSAL}
+    # Backwards compatible input spelling: TIMES_REVERSAL normalises to the
+    # canonical REFUND_CLAWBACK (never the other way round).
+    ALIASES = {TIMES_REVERSAL: REFUND_CLAWBACK}
 
 
 class AdjustmentKind:

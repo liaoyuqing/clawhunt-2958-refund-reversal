@@ -246,8 +246,8 @@ def ac2() -> list[dict[str, Any]]:
         case(
             "ac2.2.negative_adjustment",
             "AC2",
-            "reversing a PAID reward emits adjustment amount_fen=-500, TIMES_REVERSAL, APPROVED",
-            {"amount_fen": -500, "reason_code": ReasonCode.TIMES_REVERSAL,
+            "reversing a PAID reward emits adjustment amount_fen=-500, REFUND_CLAWBACK, APPROVED",
+            {"amount_fen": -500, "reason_code": ReasonCode.REFUND_CLAWBACK,
              "status": AdjustmentStatus.APPROVED, "settlement_id": None},
             {"amount_fen": adjustment.amount_fen, "reason_code": adjustment.reason_code,
              "status": adjustment.status,
